@@ -200,14 +200,23 @@
             "link_pengumpulan": "dikumpulkan dalam bentuk makalah"
         },
         {
-            "id": 1796176297661,
+            "id": 1796194719911,
             "matkul": "Pemrograman Jaringan",
-            "judul": "gw lupa detail tugas UASnya jir V:",
+            "judul": "UAS — Pemrograman Jaringan (REST API Golang)",
             "deadline": "19 Desember 2026",
             "deskripsi": [
-                "gw lupa detail tugas UASnya jir V:"
+                "- Kelompok: Maksimal 3 mahasiswa per kelompok (anggota bebas, disarankan menggabungkan yang sudah lancar dengan yang butuh pendampingan).",
+                "- Tech Stack: Bahasa pemrograman Go (Golang) & database MySQL (dapat melanjutkan project RESTCRUD sebelumnya).",
+                "- Pembagian API & Database (Per Anggota):",
+                "        > 1 Mahasiswa = 1 Tabel berbeda dalam 1 database kelompok (mengimplementasikan operasi CRUD).",
+                "        > 1 Mahasiswa = 4 Endpoint di main.go yang mencakup method GET, POST, PUT, dan DELETE (total 12 endpoint per kelompok berisi 3 orang).",
+                "- File config/db.go cukup 1 untuk bersama; file model/<nama>.go dan controller/<nama>.go dibuat masing-masing per anggota.",
+                "- Buat video rekaman layar presentasi (tanpa PPT/Slide) yang diunggah ke YouTube (Public / Unlisted).",
+                "- Isi video wajib menampilkan: penjelasan kode (model, controller, main.go), tampilan tabel di database, serta live demo pengujian GET, POST, PUT, dan DELETE menggunakan Talend API Tester.",
+                "- Kumpulkan link video YouTube sesuai arahan pengumpulan UAS.",
+                "- Panduan Lengkap, Struktur Kode & Teknis Pengerjaan: https://docs.google.com/document/d/1MgkdEvOb4runt31CdUyjwpprxcERxpwGegBOZDb7bSE/edit?usp=sharing"
             ],
-            "link_pengumpulan": "gw lupa detail tugas UASnya jir V:"
+            "link_pengumpulan": "Kirim ke Atmin Link Youtuenya"
         }
     ]
 }
