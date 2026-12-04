@@ -36,7 +36,7 @@
             "dosen": "Pa Aries",
             "jam": "08:30 - 09:45",
             "ruang": "Lab Dasar",
-            "tipe": "Offline"
+            "tipe": "Kosong"
         },
         {
             "hari": "Sabtu",
@@ -44,7 +44,7 @@
             "dosen": "Pa Agung Ragil",
             "jam": "09:45 - 11:30",
             "ruang": "Lab Lanjut",
-            "tipe": "Offline"
+            "tipe": "Kosong"
         },
         {
             "hari": "Sabtu",
@@ -52,15 +52,15 @@
             "dosen": "Pa Agung Ragil",
             "jam": "13:00 - 14:45",
             "ruang": "Lab Lanjut",
-            "tipe": "Offline"
+            "tipe": "Kosong"
         },
         {
             "hari": "Sabtu",
             "matkul": "Analisis Big Data",
             "dosen": "Pa Bambang",
-            "jam": "14:45 - 15:55",
+            "jam": "13:00 - 14:30",
             "ruang": "Lab Lanjut",
-            "tipe": "Kosong"
+            "tipe": "Offline"
         }
     ],
     "tugas": [
