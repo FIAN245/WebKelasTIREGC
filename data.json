@@ -19,6 +19,12 @@
             "tanggal": "21 November 2026",
             "text": "pertemuan  selanjutnya siapkan software untuk memanage databse seperti laragon, xamppp atau bisa pake ekstensi chrome API Tester - rest client testing tool (bebas) yang penting sudah ada mysql, apache",
             "penting": true
+        },
+        {
+            "id": 1796561619004,
+            "tanggal": "19 Desember 2026",
+            "text": "Akan dikumpulkan mahasiswa ti reg dan non reg uas sekitar jam 12 an (kita liat nanti apakah jadwal kita bisa dipercepat atau di jeda sebentar) lalu Untuk membahas kesepakatan skripsi",
+            "penting": true
         }
     ],
     "jadwal": [
@@ -200,12 +206,12 @@
             "link_pengumpulan": "dikumpulkan dalam bentuk makalah"
         },
         {
-            "id": 1796194719911,
+            "id": 1796561503720,
             "matkul": "Pemrograman Jaringan",
             "judul": "UAS — Pemrograman Jaringan (REST API Golang)",
             "deadline": "19 Desember 2026",
             "deskripsi": [
-                "- Kelompok: Maksimal 3 mahasiswa per kelompok (anggota bebas, disarankan menggabungkan yang sudah lancar dengan yang butuh pendampingan).",
+                "- Kelompok: Maksimal 3 mahasiswa per kelompok (anggota sudah ditentukan cek di https://docs.google.com/document/d/1yLoteCBOxGds_DVkH9Rtaqm_tuWMc8rIKgdVDE2EYag/edit?usp=sharing).",
                 "- Tech Stack: Bahasa pemrograman Go (Golang) & database MySQL (dapat melanjutkan project RESTCRUD sebelumnya).",
                 "- Pembagian API & Database (Per Anggota):",
                 "        > 1 Mahasiswa = 1 Tabel berbeda dalam 1 database kelompok (mengimplementasikan operasi CRUD).",
