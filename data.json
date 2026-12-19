@@ -180,7 +180,7 @@
             "link_pengumpulan": "Akan Di Cek Langsung di Kelas"
         },
         {
-            "id": 1795831892346,
+            "id": 1797682407998,
             "matkul": "Data Mining",
             "judul": "UAS-Buat Project Web Sistem Estimasi Data",
             "deadline": "19 Desember 2026",
@@ -194,6 +194,7 @@
                 "- video rekamannya di upload ke Youtube ",
                 "- buat Makalah Laporan berdasarkan project yang dibuat ",
                 "- lalu link youtubenya di masukkan ke Makalah Laporan ",
+                "- masukkan juga file project yang sudah di google drive ke makalah",
                 "- laporan di cetak dan dijilid",
                 "- dikumpulkan saat hari ujian di pengawas"
             ],
