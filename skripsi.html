@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Skripsi - TI Reg C</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">TI-Reg C</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tugas.html">Tugas</a></li>
+            <li><a href="skripsi.html" class="active">Skripsi</a></li>
+            <li><a href="profil.html">Profil</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HEADER BANNER SKRIPSI -->
+        <header class="skripsi-hero">
+            <div class="skripsi-hero-badge">🎓 SEMESTER AKHIR • PERIODE 2026/2027</div>
+            <h1>Program Percepatan Skripsi</h1>
+            <p>Pusat informasi terpadu timeline akademik, tema penelitian, dosen pembimbing/penguji, serta berkas administrasi kelas TI-Reg C.</p>
+            <div id="skripsi-live-status" class="skripsi-live-pill">Memuat status tahapan...</div>
+        </header>
+
+        <!-- SUB-TAB NAVIGASI CEPAT -->
+        <div class="skripsi-tabs">
+            <button class="tab-btn active" data-target="all">Semua</button>
+            <button class="tab-btn" data-target="sec-tema">5 Tema Skripsi</button>
+            <button class="tab-btn" data-target="sec-timeline">Timeline</button>
+            <button class="tab-btn" data-target="sec-dosen">Daftar Dosen</button>
+            <button class="tab-btn" data-target="sec-berkas">Pusat Berkas</button>
+        </div>
+
+        <!-- 1. 5 BANNER TEMA SKRIPSI -->
+        <section class="section-box skripsi-section" id="sec-tema">
+            <h2>🚀 Pilihan Tema Skripsi 2026/2027</h2>
+            <p class="section-subtitle">Lima bidang fokus utama yang dapat dipilih sebagai topik penelitian tugas akhir.</p>
+            <div id="skripsi-tema-list" class="tema-banner-grid">
+                <p class="loading">Memuat tema skripsi...</p>
+            </div>
+        </section>
+
+        <!-- 2. CINEMATIC REAL-TIME TIMELINE -->
+        <section class="section-box skripsi-section" id="sec-timeline">
+            <h2>🎬 Timeline Pelaksanaan Skripsi</h2>
+            <p class="section-subtitle">Indikator bergerak otomatis mengikuti tanggal hari ini secara real-time.</p>
+            <div class="timeline-legend">
+                <span><i class="dot done"></i> Sudah Lewat</span>
+                <span><i class="dot active"></i> Sedang Aktif</span>
+                <span><i class="dot soon"></i> Mendekati (≤ 14 Hari)</span>
+                <span><i class="dot upcoming"></i> Akan Datang</span>
+            </div>
+            <div id="skripsi-timeline-list" class="cinematic-timeline">
+                <p class="loading">Memuat timeline...</p>
+            </div>
+        </section>
+
+        <!-- 3. DAFTAR DOSEN PEMBIMBING & PENGUJI -->
+        <section class="section-box skripsi-section" id="sec-dosen">
+            <h2>👨‍🏫 Daftar Dosen Terlibat (Pembimbing & Penguji)</h2>
+            <p class="section-subtitle">Daftar keseluruhan 8 dosen yang terlibat dalam proses bimbingan maupun sidang skripsi.</p>
+            <div id="skripsi-dosen-list" class="dosen-grid">
+                <p class="loading">Memuat daftar dosen...</p>
+            </div>
+        </section>
+
+        <!-- 4. PUSAT DOWNLOAD BERKAS & TEMPLATE -->
+        <section class="section-box skripsi-section" id="sec-berkas">
+            <h2>📂 Pusat Download Berkas & Panduan</h2>
+            <p class="section-subtitle">Klik kartu di bawah ini untuk langsung membuka atau mengunduh dokumen.</p>
+            <div id="skripsi-berkas-list" class="berkas-grid">
+                <p class="loading">Memuat daftar berkas...</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <span id="footer-year"></span> Created by <span id="dev-name">...</span></p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
