@@ -488,3 +488,163 @@ function jalankanAnimasiGSAP() {
         delay: 0.8
     });
 }
+// ==========================================
+// FITUR PORTAL SKRIPSI & SEMESTER AKHIR
+// ==========================================
+function renderSkripsiPortal(skripsi) {
+    if (!document.getElementById("skripsi-timeline-list")) return;
+
+    renderSkripsiTema(skripsi.tema || []);
+    renderSkripsiTimeline(skripsi.timeline || []);
+    renderSkripsiDosen(skripsi.dosen || []);
+    renderSkripsiBerkas(skripsi.berkas || []);
+    initSkripsiTabs();
+}
+
+function initSkripsiTabs() {
+    const buttons = document.querySelectorAll(".tab-btn");
+    const sections = document.querySelectorAll(".skripsi-section");
+
+    buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            buttons.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            const target = btn.getAttribute("data-target");
+            sections.forEach(sec => {
+                if (target === "all" || sec.id === target) {
+                    sec.style.display = "block";
+                } else {
+                    sec.style.display = "none";
+                }
+            });
+        });
+    });
+}
+
+function renderSkripsiTema(listTema) {
+    const container = document.getElementById("skripsi-tema-list");
+    if (!container) return;
+    container.innerHTML = "";
+
+    listTema.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "tema-banner";
+        div.style.background = item.warna || "linear-gradient(135deg, #004aad, #0284c7)";
+        div.innerHTML = `
+            <span class="tema-banner-num">0${idx + 1}</span>
+            <div>
+                <div class="tema-icon">${item.ikon || "💡"}</div>
+                <h3>${item.judul}</h3>
+                <p>${item.deskripsi}</p>
+            </div>
+            <div class="tema-tags">Fokus: ${item.fokus}</div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function renderSkripsiTimeline(listTimeline) {
+    const container = document.getElementById("skripsi-timeline-list");
+    const livePill = document.getElementById("skripsi-live-status");
+    if (!container) return;
+    container.innerHTML = "";
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let activeStageText = null;
+    let nextStageText = null;
+
+    listTimeline.forEach((item, idx) => {
+        const start = item.start_date ? new Date(item.start_date + "T00:00:00") : null;
+        const end = item.end_date ? new Date(item.end_date + "T23:59:59") : null;
+
+        let statusClass = "status-upcoming";
+        let badgeText = "Akan Datang";
+
+        if (start && end) {
+            const diffToStart = Math.ceil((start.getTime() - today.getTime()) / (1000 * 3600 * 24));
+
+            if (today > end) {
+                statusClass = "status-done";
+                badgeText = "✓ Selesai";
+            } else if (today >= start && today <= end) {
+                statusClass = "status-active";
+                badgeText = "● Sedang Aktif";
+                if (!activeStageText) activeStageText = `Tahap Aktif: ${item.tahap} (${item.tanggal_teks})`;
+            } else if (diffToStart > 0 && diffToStart <= 14) {
+                statusClass = "status-soon";
+                badgeText = `⏳ H-${diffToStart} Hari`;
+                if (!nextStageText) nextStageText = `Mendekati (H-${diffToStart}): ${item.tahap}`;
+            } else if (!nextStageText) {
+                nextStageText = `Tahap Berikutnya: ${item.tahap} (${item.tanggal_teks})`;
+            }
+        }
+
+        const div = document.createElement("div");
+        div.className = `tl-item ${statusClass}`;
+        div.innerHTML = `
+            <div class="tl-node"></div>
+            <div class="tl-header">
+                <span class="tl-date">📅 ${item.tanggal_teks}</span>
+                <span class="tl-badge">${badgeText}</span>
+            </div>
+            <h4>${idx + 1}. ${item.tahap}</h4>
+            <p style="font-size:0.86rem; color:#555; margin-top:4px;">${item.keterangan || ""}</p>
+        `;
+        container.appendChild(div);
+    });
+
+    if (livePill) {
+        livePill.innerText = activeStageText || nextStageText || "Seluruh Tahapan Skripsi Selesai";
+    }
+}
+
+function renderSkripsiDosen(listDosen) {
+    const container = document.getElementById("skripsi-dosen-list");
+    if (!container) return;
+    container.innerHTML = "";
+
+    listDosen.forEach((dosen, idx) => {
+        const initials = dosen.nama
+            .replace(/^(Pa|Pak|Bu|Ibu|Dr\.|Prof\.)\s+/i, "")
+            .substring(0, 2)
+            .toUpperCase();
+
+        const div = document.createElement("div");
+        div.className = "dosen-card";
+        div.innerHTML = `
+            <div class="dosen-avatar">${initials || (idx + 1)}</div>
+            <div class="dosen-info">
+                <h4>${dosen.nama}</h4>
+                <p>${dosen.bidang || "Pembimbing / Penguji"}</p>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function renderSkripsiBerkas(listBerkas) {
+    const container = document.getElementById("skripsi-berkas-list");
+    if (!container) return;
+    container.innerHTML = "";
+
+    listBerkas.forEach(berkas => {
+        const a = document.createElement("a");
+        a.className = "berkas-card";
+        a.href = berkas.link || "#";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.innerHTML = `
+            <div>
+                <span class="berkas-tag">${berkas.kategori || "Dokumen"}</span>
+                <h4>📄 ${berkas.judul}</h4>
+                <p>${berkas.deskripsi || ""}</p>
+            </div>
+            <span class="berkas-action">Buka / Unduh Berkas →</span>
+        `;
+        container.appendChild(a);
+    });
+}
+
