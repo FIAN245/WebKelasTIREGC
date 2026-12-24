@@ -219,5 +219,179 @@
             ],
             "link_pengumpulan": "Kirim ke Atmin Link Youtuenya"
         }
+    ], 
+      "skripsi": {
+    "timeline": [
+      {
+        "id": 1,
+        "tahap": "Pemilihan dan Pengajuan Judul Tahap 1",
+        "tanggal_teks": "2 - 15 Januari 2027",
+        "start_date": "2027-01-02",
+        "end_date": "2027-01-15",
+        "keterangan": "Pengajuan topik dan judul skripsi gelombang pertama ke program studi."
+      },
+      {
+        "id": 2,
+        "tahap": "Pemilihan dan Pengajuan Judul Tahap 2",
+        "tanggal_teks": "16 - 31 Januari 2027",
+        "start_date": "2027-01-16",
+        "end_date": "2027-01-31",
+        "keterangan": "Pengajuan judul gelombang kedua bagi mahasiswa yang belum mendapatkan persetujuan."
+      },
+      {
+        "id": 3,
+        "tahap": "Bimbingan Proposal",
+        "tanggal_teks": "1 Februari - 15 Maret 2027",
+        "start_date": "2027-02-01",
+        "end_date": "2027-03-15",
+        "keterangan": "Penyusunan Bab 1–3 dan asistensi intensif bersama dosen pembimbing."
+      },
+      {
+        "id": 4,
+        "tahap": "Ujian Proposal Tahap 1",
+        "tanggal_teks": "16 - 30 Maret 2027",
+        "start_date": "2027-03-16",
+        "end_date": "2027-03-30",
+        "keterangan": "Seminar proposal gelombang pertama di hadapan dosen penguji."
+      },
+      {
+        "id": 5,
+        "tahap": "Ujian Proposal Tahap 2",
+        "tanggal_teks": "1 - 7 April 2027",
+        "start_date": "2027-04-01",
+        "end_date": "2027-04-07",
+        "keterangan": "Seminar proposal gelombang kedua."
+      },
+      {
+        "id": 6,
+        "tahap": "Ujian Proposal Tahap 3",
+        "tanggal_teks": "8 - 15 April 2027",
+        "start_date": "2027-04-08",
+        "end_date": "2027-04-15",
+        "keterangan": "Seminar proposal gelombang ketiga (tahap akhir proposal)."
+      },
+      {
+        "id": 7,
+        "tahap": "Revisi Proposal",
+        "tanggal_teks": "16 - 30 April 2027",
+        "start_date": "2027-04-16",
+        "end_date": "2027-04-30",
+        "keterangan": "Perbaikan naskah proposal sesuai catatan dewan penguji sebelum penelitian penuh."
+      },
+      {
+        "id": 8,
+        "tahap": "Ujian Skripsi Tahap 1",
+        "tanggal_teks": "1 - 7 Mei 2027",
+        "start_date": "2027-05-01",
+        "end_date": "2027-05-07",
+        "keterangan": "Sidang akhir skripsi gelombang pertama."
+      },
+      {
+        "id": 9,
+        "tahap": "Ujian Skripsi Tahap 2",
+        "tanggal_teks": "8 - 30 Mei 2027",
+        "start_date": "2027-05-08",
+        "end_date": "2027-05-30",
+        "keterangan": "Sidang akhir skripsi gelombang kedua."
+      },
+      {
+        "id": 10,
+        "tahap": "Ujian Skripsi Tahap 3",
+        "tanggal_teks": "1 - 15 Juni 2027",
+        "start_date": "2027-06-01",
+        "end_date": "2027-06-15",
+        "keterangan": "Sidang akhir skripsi gelombang ketiga."
+      },
+      {
+        "id": 11,
+        "tahap": "Revisi Skripsi",
+        "tanggal_teks": "16 - 30 Juni 2027",
+        "start_date": "2027-06-16",
+        "end_date": "2027-06-30",
+        "keterangan": "Finalisasi naskah skripsi, pengesahan, dan pengumpulan berkas yudisium."
+      },
+      {
+        "id": 12,
+        "tahap": "Persiapan Wisuda Fakultas dan Universitas",
+        "tanggal_teks": "Juli - September 2027",
+        "start_date": "2027-07-01",
+        "end_date": "2027-09-30",
+        "keterangan": "Pemberkasan kelulusan, yudisium, dan prosesi wisuda."
+      }
+    ],
+    "tema": [
+      {
+        "id": 1,
+        "judul": "Deep Learning",
+        "ikon": "🧠",
+        "deskripsi": "Arsitektur jaringan saraf tiruan mendalam untuk Computer Vision, NLP, dan pemrosesan sekuensial.",
+        "fokus": "CNN, LSTM, Transformer, Deteksi Objek",
+        "warna": "linear-gradient(135deg, #0f172a, #1d4ed8)"
+      },
+      {
+        "id": 2,
+        "judul": "Machine Learning",
+        "ikon": "📈",
+        "deskripsi": "Pemodelan prediktif, klasifikasi, klastering, dan analisis pola berbasis data historis.",
+        "fokus": "Random Forest, XGBoost, Naive Bayes, Forecasting",
+        "warna": "linear-gradient(135deg, #064e3b, #059669)"
+      },
+      {
+        "id": 3,
+        "judul": "Sistem Pendukung Keputusan",
+        "ikon": "⚖️",
+        "deskripsi": "Sistem komputasi multi-kriteria untuk membantu rekomendasi dan evaluasi keputusan objektif.",
+        "fokus": "AHP, SAW, TOPSIS, Weighted Product",
+        "warna": "linear-gradient(135deg, #4c1d95, #7c3aed)"
+      },
+      {
+        "id": 4,
+        "judul": "Desain Animasi & Game Dev",
+        "ikon": "🎮",
+        "deskripsi": "Pengembangan media interaktif, simulasi visual 2D/3D, aset animasi, dan mekanika gim.",
+        "fokus": "Blender, Unity, 3D Modeling, Interactive Media",
+        "warna": "linear-gradient(135deg, #7c2d12, #ea580c)"
+      },
+      {
+        "id": 5,
+        "judul": "Distributed Computing",
+        "ikon": "🌐",
+        "deskripsi": "Arsitektur sistem terdistribusi, komputasi paralel, layanan cloud, dan komunikasi jaringan.",
+        "fokus": "Microservices, Cloud/Edge, REST API, Parallel Processing",
+        "warna": "linear-gradient(135deg, #164e63, #0284c7)"
+      }
+    ],
+    "dosen": [
+      { "id": 1, "nama": "Pa Bambang", "bidang": "Analisis Big Data & Sistem Informasi" },
+      { "id": 2, "nama": "Pa Agys", "bidang": "Deep Learning & Kecerdasan Buatan" },
+      { "id": 3, "nama": "Bu Aries", "bidang": "Data Mining & Machine Learning" },
+      { "id": 4, "nama": "Pa Agung Ragil", "bidang": "Pemrograman Jaringan & Desain Animasi" },
+      { "id": 5, "nama": "Dosen Pembimbing / Penguji 5", "bidang": "Teknik Informatika" },
+      { "id": 6, "nama": "Dosen Pembimbing / Penguji 6", "bidang": "Teknik Informatika" },
+      { "id": 7, "nama": "Dosen Pembimbing / Penguji 7", "bidang": "Teknik Informatika" },
+      { "id": 8, "nama": "Dosen Pembimbing / Penguji 8", "bidang": "Teknik Informatika" }
+    ],
+    "berkas": [
+      {
+        "id": 1,
+        "judul": "Buku Pedoman Penulisan Skripsi",
+        "kategori": "Panduan Resmi (PDF)",
+        "deskripsi": "Aturan tata tulis, margin, sitasi, dan sistematika Bab 1–5.",
+        "link": "https://drive.google.com/"
+      },
+      {
+        "id": 2,
+        "judul": "Template Proposal & Skripsi",
+        "kategori": "Template Dokumen (DOCX)",
+        "deskripsi": "Format siap pakai halaman sampul, lembar pengesahan, dan isi naskah.",
+        "link": "https://drive.google.com/"
+      },
+      {
+        "id": 3,
+        "judul": "Formulir Pengajuan Judul",
+        "kategori": "Administrasi",
+        "deskripsi": "Berkas pengajuan topik skripsi tahap 1 dan tahap 2.",
+        "link": "https://drive.google.com/"
+      }
     ]
 }
