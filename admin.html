@@ -101,6 +101,37 @@
             </div>
         </div>
 
+        <!-- MODULE: Manajemen Portal Skripsi (BARU) -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-purple-600">
+            <h3 class="text-lg font-bold text-purple-700 mb-4"><i class="fa-solid fa-graduation-cap mr-2"></i>Manajemen Portal Skripsi</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-purple-700 mb-1">1. Kategori Data Skripsi</label>
+                    <select id="sk-kategori" onchange="renderSkripsiDropdown()" class="w-full p-2 border rounded border-purple-300 font-semibold text-purple-900 bg-purple-50 focus:ring-2 focus:ring-purple-500">
+                        <option value="timeline">🎬 Timeline Pelaksanaan Skripsi</option>
+                        <option value="tema">🚀 Tema Skripsi (5 Banner)</option>
+                        <option value="dosen">👨‍🏫 Daftar Dosen (Pembimbing / Penguji)</option>
+                        <option value="berkas">📂 Pusat Download Berkas & Template</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-purple-700 mb-1">2. Pilih Item (Edit / Tambah)</label>
+                    <select id="sk-selector" onchange="pilihSkripsiItem()" class="w-full p-2 border rounded border-purple-300 font-medium text-purple-800 focus:ring-2 focus:ring-purple-500">
+                        <option value="new">-- ✨ Tambah Item Baru --</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Form Dinamis Skripsi -->
+            <div id="sk-dynamic-fields" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <div class="flex space-x-3 mt-4 pt-4 border-t">
+                <button id="btn-save-sk" onclick="simpanDraftSkripsi()" class="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2 rounded text-sm font-bold shadow">Simpan Draft Skripsi</button>
+                <button id="btn-delete-sk" onclick="hapusDraftSkripsi()" class="hidden bg-red-100 text-red-700 px-5 py-2 rounded text-sm font-bold">Hapus</button>
+            </div>
+        </div>
+
         <!-- Draft Indicator -->
         <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded mb-6 shadow-sm">
             <p class="font-bold text-yellow-800"><i class="fa-solid fa-file-signature mr-2"></i>Status Sinkronisasi</p>
@@ -131,12 +162,22 @@
         }
 
         function login() {
-            const token = document.getElementById('github-token').value;
+            const token = document.getElementById('github-token').value.trim();
             if (!token) return Swal.fire('Error', 'Token kosong!', 'error');
             localStorage.setItem('gh_token', token);
             location.reload();
         }
         function logout() { localStorage.removeItem('gh_token'); location.reload(); }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
 
         async function fetchData() {
             Swal.fire({ title: 'Menarik Data...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
@@ -149,6 +190,16 @@
                 fileSha = result.sha; 
                 currentData = JSON.parse(decodeURIComponent(escape(atob(result.content))));
                 
+                // Pastikan struktur skripsi tersedia agar tidak error jika data.json belum diupdate
+                if (!currentData.skripsi) {
+                    currentData.skripsi = { timeline: [], tema: [], dosen: [], berkas: [] };
+                } else {
+                    currentData.skripsi.timeline = currentData.skripsi.timeline || [];
+                    currentData.skripsi.tema = currentData.skripsi.tema || [];
+                    currentData.skripsi.dosen = currentData.skripsi.dosen || [];
+                    currentData.skripsi.berkas = currentData.skripsi.berkas || [];
+                }
+
                 renderSemuaDropdown();
                 Swal.close();
                 document.getElementById('fab-deploy').classList.remove('hidden');
@@ -174,6 +225,9 @@
             sTugas.innerHTML = '<option value="new">-- ✨ Tambah Tugas Baru --</option>';
             currentData.tugas.forEach((item, idx) => sTugas.innerHTML += `<option value="${idx}">${item.matkul} - ${item.judul}</option>`);
             pilihTugas();
+
+            // Skripsi
+            renderSkripsiDropdown();
         }
 
         // --- FUNGSI AUTO-FILL SAAT DROPDOWN DIPILIH ---
@@ -222,16 +276,183 @@
                 const data = currentData.tugas[val];
                 document.getElementById('t-matkul').value = data.matkul; document.getElementById('t-judul').value = data.judul;
                 document.getElementById('t-deadline').value = data.deadline; document.getElementById('t-link').value = data.link_pengumpulan;
-                // Gabungkan array deskripsi dengan Enter agar mudah diedit
                 document.getElementById('t-deskripsi').value = Array.isArray(data.deskripsi) ? data.deskripsi.join('\n') : data.deskripsi;
                 document.getElementById('btn-save-t').innerText = "Update Tugas"; document.getElementById('btn-delete-t').classList.remove('hidden');
             }
         }
 
+        // --- MANAJEMEN PORTAL SKRIPSI ---
+        function renderSkripsiDropdown() {
+            const kat = document.getElementById('sk-kategori').value;
+            const selector = document.getElementById('sk-selector');
+            const list = currentData.skripsi[kat] || [];
+
+            selector.innerHTML = '<option value="new">-- ✨ Tambah Item Baru --</option>';
+            list.forEach((item, idx) => {
+                const label = item.tahap || item.judul || item.nama || `Item ${idx + 1}`;
+                selector.innerHTML += `<option value="${idx}">${idx + 1}. ${escapeHtml(label)}</option>`;
+            });
+
+            pilihSkripsiItem();
+        }
+
+        function pilihSkripsiItem() {
+            const kat = document.getElementById('sk-kategori').value;
+            const val = document.getElementById('sk-selector').value;
+            const container = document.getElementById('sk-dynamic-fields');
+            const isNew = val === 'new';
+            const data = isNew ? {} : currentData.skripsi[kat][val];
+
+            document.getElementById('btn-save-sk').innerText = isNew ? "Tambah Item Skripsi" : "Update Item Skripsi";
+            if (isNew) document.getElementById('btn-delete-sk').classList.add('hidden');
+            else document.getElementById('btn-delete-sk').classList.remove('hidden');
+
+            if (kat === 'timeline') {
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Nama Tahapan</label>
+                        <input type="text" id="sk-tahap" placeholder="Contoh: Ujian Proposal Tahap 1" value="${escapeHtml(data.tahap)}" class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Teks Tanggal Tampil</label>
+                        <input type="text" id="sk-tgl-teks" placeholder="Contoh: 16 - 30 Maret 2027" value="${escapeHtml(data.tanggal_teks)}" class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Tanggal Mulai (Untuk Real-Time)</label>
+                        <input type="date" id="sk-start" value="${escapeHtml(data.start_date)}" class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Tanggal Selesai (Untuk Real-Time)</label>
+                        <input type="date" id="sk-end" value="${escapeHtml(data.end_date)}" class="w-full p-2 border rounded">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold mb-1">Keterangan Singkat</label>
+                        <textarea id="sk-ket" rows="2" placeholder="Penjelasan tahapan..." class="w-full p-2 border rounded">${escapeHtml(data.keterangan)}</textarea>
+                    </div>
+                `;
+            } else if (kat === 'tema') {
+                const warnaVal = data.warna || 'linear-gradient(135deg, #0f172a, #1d4ed8)';
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Judul Tema Skripsi</label>
+                        <input type="text" id="sk-judul" placeholder="Contoh: Deep Learning" value="${escapeHtml(data.judul)}" class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Ikon Emoji</label>
+                        <input type="text" id="sk-ikon" placeholder="Contoh: 🧠" value="${escapeHtml(data.ikon || '💡')}" class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Kata Kunci / Fokus</label>
+                        <input type="text" id="sk-fokus" placeholder="Contoh: CNN, LSTM, Deteksi Objek" value="${escapeHtml(data.fokus)}" class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Warna Gradient Banner</label>
+                        <select id="sk-warna" class="w-full p-2 border rounded">
+                            <option value="linear-gradient(135deg, #0f172a, #1d4ed8)" ${warnaVal.includes('#1d4ed8') ? 'selected' : ''}>Biru Deep Navy</option>
+                            <option value="linear-gradient(135deg, #064e3b, #059669)" ${warnaVal.includes('#059669') ? 'selected' : ''}>Hijau Emerald</option>
+                            <option value="linear-gradient(135deg, #4c1d95, #7c3aed)" ${warnaVal.includes('#7c3aed') ? 'selected' : ''}>Ungu Royal</option>
+                            <option value="linear-gradient(135deg, #7c2d12, #ea580c)" ${warnaVal.includes('#ea580c') ? 'selected' : ''}>Oranye Vulkanik</option>
+                            <option value="linear-gradient(135deg, #164e63, #0284c7)" ${warnaVal.includes('#0284c7') ? 'selected' : ''}>Cyan Samudra</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold mb-1">Deskripsi Tema</label>
+                        <textarea id="sk-desk" rows="2" placeholder="Penjelasan ruang lingkup tema..." class="w-full p-2 border rounded">${escapeHtml(data.deskripsi)}</textarea>
+                    </div>
+                `;
+            } else if (kat === 'dosen') {
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Nama Dosen</label>
+                        <input type="text" id="sk-nama" placeholder="Contoh: Pa Bambang" value="${escapeHtml(data.nama)}" class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Bidang Keahlian / Keterangan</label>
+                        <input type="text" id="sk-bidang" placeholder="Contoh: Analisis Big Data & Sistem Informasi" value="${escapeHtml(data.bidang)}" class="w-full p-2 border rounded">
+                    </div>
+                `;
+            } else if (kat === 'berkas') {
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Judul Dokumen / Berkas</label>
+                        <input type="text" id="sk-bjudul" placeholder="Contoh: Template Proposal & Skripsi" value="${escapeHtml(data.judul)}" class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Kategori / Format File</label>
+                        <input type="text" id="sk-bkat" placeholder="Contoh: Template Dokumen (DOCX)" value="${escapeHtml(data.kategori)}" class="w-full p-2 border rounded">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold mb-1">Link Download (Google Drive / URL Langsung)</label>
+                        <input type="url" id="sk-blink" placeholder="https://drive.google.com/..." value="${escapeHtml(data.link)}" class="w-full p-2 border rounded">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold mb-1">Deskripsi Singkat Berkas</label>
+                        <textarea id="sk-bdesk" rows="2" placeholder="Keterangan isi dokumen..." class="w-full p-2 border rounded">${escapeHtml(data.deskripsi)}</textarea>
+                    </div>
+                `;
+            }
+        }
+
+        function simpanDraftSkripsi() {
+            const kat = document.getElementById('sk-kategori').value;
+            const val = document.getElementById('sk-selector').value;
+            const list = currentData.skripsi[kat];
+            let payload = { id: val === 'new' ? Date.now() : list[val].id };
+
+            if (kat === 'timeline') {
+                payload.tahap = document.getElementById('sk-tahap').value.trim();
+                payload.tanggal_teks = document.getElementById('sk-tgl-teks').value.trim();
+                payload.start_date = document.getElementById('sk-start').value;
+                payload.end_date = document.getElementById('sk-end').value;
+                payload.keterangan = document.getElementById('sk-ket').value.trim();
+            } else if (kat === 'tema') {
+                payload.judul = document.getElementById('sk-judul').value.trim();
+                payload.ikon = document.getElementById('sk-ikon').value.trim() || '💡';
+                payload.fokus = document.getElementById('sk-fokus').value.trim();
+                payload.warna = document.getElementById('sk-warna').value;
+                payload.deskripsi = document.getElementById('sk-desk').value.trim();
+            } else if (kat === 'dosen') {
+                payload.nama = document.getElementById('sk-nama').value.trim();
+                payload.bidang = document.getElementById('sk-bidang').value.trim();
+            } else if (kat === 'berkas') {
+                payload.judul = document.getElementById('sk-bjudul').value.trim();
+                payload.kategori = document.getElementById('sk-bkat').value.trim();
+                payload.link = document.getElementById('sk-blink').value.trim();
+                payload.deskripsi = document.getElementById('sk-bdesk').value.trim();
+            }
+
+            if (val === 'new') list.push(payload);
+            else list[val] = payload;
+
+            tandaiModifikasi();
+            renderSkripsiDropdown();
+            Swal.fire({ icon: 'success', title: 'Draft Skripsi Tersimpan!', showConfirmButton: false, timer: 1200 });
+        }
+
+        function hapusDraftSkripsi() {
+            const kat = document.getElementById('sk-kategori').value;
+            const val = document.getElementById('sk-selector').value;
+            if (val === 'new') return;
+
+            Swal.fire({
+                title: 'Hapus Item Skripsi?',
+                text: "Data akan dihapus dari draft.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Hapus!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    currentData.skripsi[kat].splice(val, 1);
+                    tandaiModifikasi();
+                    renderSkripsiDropdown();
+                }
+            });
+        }
+
         // --- SISTEM CRUD ARRAY ---
         function simpanDraft(tipe) {
             let newData = {};
-            let val = document.getElementById(`${tipe.charAt(0)}-selector`).value; // j-selector / p-selector / t-selector
+            let val = document.getElementById(`${tipe.charAt(0)}-selector`).value;
 
             if(tipe === 'jadwal') {
                 newData = {
@@ -240,7 +461,6 @@
                     ruang: document.getElementById('j-ruang').value, tipe: document.querySelector('input[name="j-tipe"]:checked').value
                 };
             } else if(tipe === 'pengumuman') {
-                // Teks pengumuman dipecah berdasar enter
                 const textRaw = document.getElementById('p-teks').value;
                 newData = {
                     id: Date.now(), tanggal: document.getElementById('p-tanggal').value,
@@ -248,7 +468,6 @@
                     penting: document.getElementById('p-penting').checked
                 };
             } else if(tipe === 'tugas') {
-                // Teks deskripsi tugas dipecah menjadi array berdasarkan Enter
                 const descLines = document.getElementById('t-deskripsi').value.split('\n').filter(line => line.trim() !== '');
                 newData = {
                     id: Date.now(), matkul: document.getElementById('t-matkul').value, judul: document.getElementById('t-judul').value,
