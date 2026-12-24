@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
             renderAllTugas(data.tugas);
             renderProfilKelas(data.identitas);
             renderDaftarMatkul(data.jadwal);
+            if (data.skripsi) renderSkripsiPortal(data.skripsi);
             hitungStatistikTugas(data.tugas);
             startQuoteRotation();
             setTimeout(() => { jalankanAnimasiGSAP(); }, 100);
