@@ -431,3 +431,374 @@ footer {
     border-radius: 10px;
     transition: width 1.2s cubic-bezier(0.1, 0.7, 0.1, 1); /* Animasi smooth */
 }
+/* =========================================
+   PORTAL SKRIPSI & SEMESTER AKHIR
+   ========================================= */
+.skripsi-hero {
+    background: linear-gradient(135deg, #0b132b, #1c2541, #004aad);
+    color: var(--white);
+    padding: 36px 28px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(0, 74, 173, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.skripsi-hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+}
+
+.skripsi-hero h1 {
+    font-size: 1.9rem;
+    margin-bottom: 8px;
+}
+
+.skripsi-hero p {
+    opacity: 0.9;
+    max-width: 720px;
+    font-size: 0.95rem;
+}
+
+.skripsi-live-pill {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 145, 0, 0.2);
+    border: 1px solid var(--accent-color);
+    color: #ffd180;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.section-subtitle {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: -12px;
+    margin-bottom: 18px;
+}
+
+/* Sub-Tab Bar */
+.skripsi-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.tab-btn {
+    padding: 8px 18px;
+    border: 1px solid #d0d7de;
+    background: var(--white);
+    color: var(--text-color);
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.tab-btn:hover, .tab-btn.active {
+    background: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 10px rgba(0, 74, 173, 0.25);
+}
+
+/* 1. 5 Tema Skripsi Banners */
+.tema-banner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.tema-banner {
+    color: var(--white);
+    padding: 22px 18px;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 215px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tema-banner:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+}
+
+.tema-banner-num {
+    position: absolute;
+    right: 14px;
+    top: 8px;
+    font-size: 2.6rem;
+    font-weight: 700;
+    opacity: 0.16;
+}
+
+.tema-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.tema-banner h3 {
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.tema-banner p {
+    font-size: 0.82rem;
+    opacity: 0.9;
+    line-height: 1.45;
+    margin-bottom: 12px;
+}
+
+.tema-tags {
+    font-size: 0.74rem;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* 2. Cinematic Real-Time Timeline */
+.timeline-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.82rem;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.timeline-legend .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.dot.done { background: #10b981; }
+.dot.active { background: #004aad; box-shadow: 0 0 8px #004aad; }
+.dot.soon { background: #f59e0b; }
+.dot.upcoming { background: #94a3b8; }
+
+.cinematic-timeline {
+    position: relative;
+    padding-left: 34px;
+    margin-left: 10px;
+    border-left: 3px solid #cbd5e1;
+}
+
+.tl-item {
+    position: relative;
+    background: var(--white);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    border-left: 4px solid #94a3b8;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tl-item:hover {
+    transform: translateX(5px);
+}
+
+.tl-node {
+    position: absolute;
+    left: -44px;
+    top: 20px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #94a3b8;
+    border: 3px solid var(--light-bg);
+}
+
+.tl-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.tl-date {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.tl-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+/* State: Sudah Lewat */
+.tl-item.status-done {
+    opacity: 0.72;
+    border-left-color: #10b981;
+}
+.tl-item.status-done .tl-node { background: #10b981; }
+.tl-item.status-done .tl-badge { background: #d1fae5; color: #065f46; }
+
+/* State: Sedang Aktif (Glowing Pulse) */
+.tl-item.status-active {
+    border-left-color: #004aad;
+    background: linear-gradient(to right, #eff6ff, #ffffff);
+    box-shadow: 0 0 0 2px rgba(0, 74, 173, 0.25), 0 8px 20px rgba(0, 74, 173, 0.15);
+}
+.tl-item.status-active .tl-node {
+    background: #004aad;
+    animation: pulseNode 1.8s infinite;
+}
+.tl-item.status-active .tl-badge {
+    background: #004aad;
+    color: #ffffff;
+}
+
+/* State: Mendekati */
+.tl-item.status-soon {
+    border-left-color: #f59e0b;
+    background: #fffbeb;
+}
+.tl-item.status-soon .tl-node { background: #f59e0b; }
+.tl-item.status-soon .tl-badge { background: #fef3c7; color: #92400e; }
+
+/* State: Akan Datang */
+.tl-item.status-upcoming .tl-badge {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+@keyframes pulseNode {
+    0% { box-shadow: 0 0 0 0 rgba(0, 74, 173, 0.7); }
+    70% { box-shadow: 0 0 0 12px rgba(0, 74, 173, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 74, 173, 0); }
+}
+
+/* 3. Daftar 8 Dosen */
+.dosen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.dosen-card {
+    background: var(--white);
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-top: 3px solid var(--primary-color);
+    transition: transform 0.2s ease;
+}
+
+.dosen-card:hover {
+    transform: translateY(-4px);
+}
+
+.dosen-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), #0284c7);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.dosen-info h4 {
+    font-size: 0.96rem;
+    color: var(--text-color);
+    margin-bottom: 2px;
+}
+
+.dosen-info p {
+    font-size: 0.78rem;
+    color: #666;
+}
+
+/* 4. Pusat Download Berkas */
+.berkas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.berkas-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--text-color);
+    border: 1px solid #e2e8f0;
+    transition: all 0.25s ease;
+}
+
+.berkas-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 74, 173, 0.14);
+}
+
+.berkas-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    background: #e0f2fe;
+    padding: 3px 9px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    width: fit-content;
+}
+
+.berkas-card h4 {
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+}
+
+.berkas-card p {
+    font-size: 0.84rem;
+    color: #666;
+    margin-bottom: 14px;
+}
+
+.berkas-action {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-color);
+}
