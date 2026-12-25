@@ -405,27 +405,6 @@
         ],
         "berkas": [
             {
-                "id": 1,
-                "judul": "Buku Pedoman Penulisan Skripsi",
-                "kategori": "Panduan Resmi (PDF)",
-                "deskripsi": "Aturan tata tulis, margin, sitasi, dan sistematika Bab 1–5.",
-                "link": "https://drive.google.com/"
-            },
-            {
-                "id": 2,
-                "judul": "Template Proposal & Skripsi",
-                "kategori": "Template Dokumen (DOCX)",
-                "deskripsi": "Format siap pakai halaman sampul, lembar pengesahan, dan isi naskah.",
-                "link": "https://drive.google.com/"
-            },
-            {
-                "id": 3,
-                "judul": "Formulir Pengajuan Judul",
-                "kategori": "Administrasi",
-                "deskripsi": "Berkas pengajuan topik skripsi tahap 1 dan tahap 2.",
-                "link": "https://drive.google.com/"
-            },
-            {
                 "id": 1798172512903,
                 "judul": "Notulensi - Sabtu 19 Des 2026_Pengarahan Skripsi Semester 8",
                 "kategori": "Informasi",
