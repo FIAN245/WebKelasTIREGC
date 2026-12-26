@@ -1,71 +1,44 @@
-# WebKelasTIREGC - Portal Informasi Akademik
+# WebKelasTIREGC - Portal Informasi Akademik & Hub Skripsi
 
-WebKelasTIREGC adalah portal informasi resmi kelas Teknik Informatika - Reguler C (Semester 7) Universitas Muhadi Setiabudi (UMUS). Aplikasi web statis dengan kapabilitas dinamis ini dirancang sebagai pusat komando terpadu untuk menyederhanakan akses terhadap jadwal perkuliahan, manajemen tugas akademik, dan pengumuman krusial secara real-time.
+WebKelasTIREGC adalah portal informasi resmi kelas Teknik Informatika - Reguler C Universitas Muhadi Setiabudi (UMUS). Aplikasi web statis dengan kapabilitas dinamis ini dirancang sebagai pusat komando terpadu untuk mengelola informasi perkuliahan, pelacakan tugas akademik, serta pusat persiapan skripsi dan semester akhir secara real-time.
 
 ## Fitur Utama
 
-* **Sistem Manajemen Tugas Otomatis**
-  Sistem mengekstrak data batas waktu (deadline) berformat string dari basis data dan membandingkannya dengan waktu sistem lokal secara real-time. Tugas kemudian diklasifikasikan secara otomatis ke dalam status "Aktif" atau "Selesai".
-* **Pengurutan Tugas Algoritmik**
-  Tugas yang berstatus aktif diurutkan secara dinamis untuk memprioritaskan tenggat waktu yang paling mendekati hari ini di posisi teratas. Tugas yang telah kedaluwarsa atau berstatus "Selesai" secara otomatis diberikan penyesuaian visual (redup) dan dipindahkan ke bagian paling bawah daftar.
-* **Antarmuka Akordeon Interaktif**
-  Repositori tugas utama menggunakan antarmuka akordeon (buka-tutup) modular untuk merender detail instruksi penugasan. Hal ini secara signifikan menghemat ruang tampilan layar dan meningkatkan ergonomi keterbacaan data.
-* **Sinkronisasi Dasbor Analitik**
-  Halaman beranda menampilkan dasbor statistik cerdas yang menghitung metrik secara real-time, meliputi total tugas, metrik penyelesaian, beban tugas berjalan, serta bilah kemajuan (progress bar) interaktif yang merepresentasikan pencapaian semester.
-* **Widget Tugas Mendatang (Upcoming Tasks)**
-  Halaman beranda terintegrasi penuh dengan algoritma evaluasi waktu pada halaman tugas, sehingga komponen "Tugas Upcoming" secara eksklusif hanya menampilkan maksimal dua tugas aktif yang paling mendesak.
+* **Hub Portal Skripsi & Semester Akhir (`skripsi.html`)**
+  Halaman khusus persiapan tugas akhir periode 2026/2027 yang dilengkapi bilah penyaringan cepat (*quick-filter tabs*). Halaman ini menghimpun lima banner bidang fokus tema penelitian (Deep Learning, Machine Learning, Sistem Pendukung Keputusan, Desain Animasi & Game Dev, serta Distributed Computing), direktori dosen pembimbing dan penguji, serta pusat unduhan berkas pedoman dan templat dokumen.
+* **Timeline Skripsi Real-Time**
+  Visualisasi alur pelaksanaan skripsi 12 tahap yang mengevaluasi rentang tanggal (`start_date` dan `end_date`) secara otomatis terhadap waktu sistem lokal untuk menampilkan indikator status tahapan (*Selesai*, *Sedang Aktif*, *Mendekati H-14*, atau *Akan Datang*).
 * **Panel Admin Tanpa Backend (Serverless CRUD)**
-  Dilengkapi dengan dasbor administrasi bawaan (`admin.html`) yang diautentikasi melalui GitHub Personal Access Token (PAT). Panel ini memfasilitasi operasi CRUD (Create, Read, Update, Delete) langsung pada basis data JSON internal tanpa memerlukan server backend tambahan, dengan memanfaatkan GitHub REST API.
-* **UI/UX Dinamis dan Animasi DOM**
-  Menggunakan GSAP (GreenSock Animation Platform) untuk menghasilkan transisi antarmuka yang presisi, dipadukan dengan hero banner dinamis yang mendukung latar belakang video dan injeksi teks rotasional.
+  Dilengkapi dasbor administrasi bawaan (`admin.html`) berbasis autentikasi GitHub Personal Access Token (PAT). Panel ini memfasilitasi operasi CRUD (Create, Read, Update, Delete) untuk jadwal, pengumuman, tugas, serta seluruh kategori data pada Portal Skripsi (timeline, tema, dosen, dan berkas) langsung ke `data.json` melalui GitHub REST API.
+* **Sinkronisasi Dasbor Analitik & Hero Banner Dinamis**
+  Halaman beranda menampilkan banner video latar belakang (*looping*) dengan rotasi kutipan tematik, dipadukan dengan dasbor statistik yang menghitung total tugas, tugas selesai, tugas berjalan, tenggat terdekat, serta bilah kemajuan (*progress bar*) interaktif secara real-time.
+* **Sistem Manajemen & Pengurutan Tugas Otomatis**
+  Sistem mengekstrak batas waktu (*deadline*) dari basis data untuk mengklasifikasikan tugas ke dalam status *Proses* atau *Selesai*, mengurutkan tenggat terdekat di posisi teratas, menyajikannya dalam antarmuka akordeon (buka-tutup), serta menyinkronkan maksimal dua tugas paling mendesak ke komponen *Tugas Upcoming* di beranda.
+* **Animasi Antarmuka dengan GSAP**
+  Menggunakan GSAP (GreenSock Animation Platform) untuk menghasilkan transisi elemen navigasi, kartu statistik, dan daftar konten yang halus serta responsif di berbagai ukuran layar.
 
 ## Teknologi yang Digunakan
 
-Arsitektur sistem ini dibangun seutuhnya pada lingkungan Client-Side untuk menjamin latensi yang rendah, kemudahan deployment melalui CDN, dan pemeliharaan server nol (zero maintenance).
+Arsitektur sistem ini dibangun seutuhnya pada lingkungan Client-Side untuk menjamin latensi rendah, kemudahan deployment melalui CDN, dan pemeliharaan server nol (*zero maintenance*).
 
-* **Struktur Representasi & Tampilan**: HTML5, CSS3, Tailwind CSS (via integrasi CDN untuk kelas utilitas utilitas cepat)
-* **Logika Inti & Interaktivitas**: Vanilla JavaScript (ES6+), Fetch API, Manipulasi Objek Waktu (Date)
-* **Mesin Animasi**: GSAP (GreenSock Animation Platform)
+* **Struktur Representasi & Tampilan**: HTML5, CSS3, Tailwind CSS (via integrasi CDN)
+* **Logika Inti & Interaktivitas**: Vanilla JavaScript (ES6+), Fetch API, Evaluasi Objek Waktu (`Date`)
+* **Mesin Animasi & Antarmuka Admin**: GSAP (GreenSock Animation Platform), SweetAlert2
 * **Penyimpanan Data Struktural**: JSON (`data.json`)
-* **Pengiriman Konten & Hosting**: GitHub Pages / Tencent Cloud EdgeOne Pages
+* **Pengiriman Konten & Hosting**: GitHub Pages & Tencent Cloud EdgeOne Pages
 * **Integrasi Pihak Ketiga**: GitHub REST API (Infrastruktur Panel Admin)
 
 ## Struktur Direktori
 
 ```text
 WebKelasTIREGC/
- |-- img/               # Direktori aset untuk gambar statis dan latar belakang video
- |-- data.json          # Basis data primer (Jadwal, Daftar Tugas, Pengumuman, Identitas)
- |-- index.html         # Beranda utama, Dasbor Analitik, dan Widget Tugas
- |-- tugas.html         # Repositori Tugas komprehensif dengan fungsionalitas penyaringan
- |-- profil.html        # Informasi identitas kelas dan pengembang
- |-- admin.html         # Panel Admin aman untuk manipulasi basis data
- |-- style.css          # Lembar gaya inti untuk mendefinisikan layout dan estetika visual
- |-- main.js            # Sentralisasi skrip JavaScript (DOM, Fetch API, Algoritma Kalkulasi)
+ |-- img/               # Direktori aset gambar statis dan video latar belakang
+ |-- data.json          # Basis data primer (Identitas, Jadwal, Tugas, Pengumuman, Skripsi)
+ |-- index.html         # Beranda utama, Hero Banner, Dasbor Analitik, dan Tugas Upcoming
+ |-- tugas.html         # Repositori tugas komprehensif dengan antarmuka akordeon
+ |-- skripsi.html       # Portal Skripsi (5 Tema, Timeline Real-Time, Dosen, Pusat Berkas)
+ |-- profil.html        # Informasi identitas kelas, daftar mata kuliah, dan pengembang
+ |-- admin.html         # Panel Admin untuk manajemen seluruh data melalui GitHub API
+ |-- style.css          # Lembar gaya inti untuk tata letak, animasi, dan tema visual
+ |-- main.js            # Sentralisasi skrip JavaScript (DOM, Fetch API, Kalkulasi Waktu)
  |-- README.md          # Dokumentasi teknis proyek
-```
-
-## Manajemen & Modifikasi Data
-
-Seluruh data operasional diatur dalam berkas `data.json`. Modifikasi manual pada fail HTML tidak diperlukan untuk pembaruan data akademik rutin.
-
-**Instruksi Pembaruan Data melalui Panel Admin:**
-1. Akses rute `/admin.html` pada situs web yang telah didistribusikan.
-2. Lakukan otorisasi menggunakan GitHub Personal Access Token (PAT) dengan cakupan hak akses `repo`.
-3. Gunakan antarmuka dasbor untuk menambah, memodifikasi, atau menghapus jadwal, pengumuman, maupun tugas.
-4. Klik tombol "Simpan & Deploy" untuk mengirimkan muatan JSON terbaru langsung ke repositori GitHub. Perubahan akan terefleksikan pada situs publik seketika setelah cache CDN diperbarui.
-
-## Instalasi & Pengembangan Lokal
-
-1. Salin repositori ini ke lingkungan lokal Anda:
-   ```bash
-   git clone https://github.com/FIAN245/WebKelasTIREGC.git
-   ```
-2. Buka direktori proyek yang telah diunduh.
-3. Jalankan proyek menggunakan server pengembangan lokal (seperti ekstensi Live Server di VSCode, Python SimpleHTTPServer, atau Node `http-server`) untuk menghindari restriksi kebijakan CORS saat peramban mengambil berkas `data.json`.
-4. Akses `index.html` melalui peramban web pilihan Anda.
-
-## Lisensi
-
-Proyek perangkat lunak ini dikembangkan untuk kebutuhan operasional akademik dan keorganisasian mahasiswa.
-Hak Cipta (c) 2026 FIAN245.
